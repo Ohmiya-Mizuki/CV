@@ -8,6 +8,7 @@
 - 提出用の Word と PDF は `node scripts/build-docx.ts` で README.md から作る（出力は `.local/cv/`。PDF は LibreOffice がある場合だけ）。README.md を正本とし、Word を直接編集しない。
 - スキルシートの Word と PDF は `node scripts/build-skill-sheet-docx.ts` で `CV_SKILL_SHEET` から作る。`--exclude` で `docs/cv-excluded-projects.md` の案件を外す。経験件数は各案件から数え直し、【要記入】の行は外す（スキルシート自体は変えない）。
 - スクリプトは TypeScript（Node 24 で直接実行）と bash で書き、依存パッケージを増やさない。変更したら `node --test scripts/*.test.ts` と `shellcheck scripts/*.sh` を通す。PR と main への push で GitHub Actions（`.github/workflows/test.yml`）が同じ検査を行う。
+- コミットは論理単位（見出し・変更の種類ごと）に分ける。
 - クライアント名・サービス名・人名・URL・未公開の事業情報を、本文・PR・コミットに書かない。業種＋用途で表す。
 - 公開する README.md と Word に載せる個人情報は、氏名・作成日・GitHub・Wantedly だけ。年齢・居住地・最寄駅・最終学歴は載せない（スキルシートには残す）。経歴の書き出しは、業務委託で実務を始めた事実だけにする。公開済みの履歴は書き換えない。
 - 提出物（Word・PDF）になるため、作業メモのような文言（【要記入】、「〜時点」「レビュー中」「確認できない」など）を書かない。Word を作るスクリプトが警告する。
