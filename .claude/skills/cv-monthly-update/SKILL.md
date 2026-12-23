@@ -252,6 +252,7 @@ node scripts/build-docx.ts
 
 - 出力は本体のチェックアウトの `.local/cv/業務経歴書_YYYYMMDD.docx` と `.pdf`（gitignore済み）。
 - 表示されるページ数（LibreOffice での目安）が 5 を超えたら（2026-10 に本人が 5 ページを上限と決めた）、非公開メモに「ページ数が N」と書き、削る候補を本人への質問に加える。今回の更新で増えた分は自分では削らない。
+  - 動画配信の案件（経歴の約半分）は要約しない。削る候補に入れない。残す数値と削った項目は `docs/cv-update-log.md` の記録（2026-10-18・2026-12-23）に合わせる。
 - 「作業メモのような文言がある」と警告が出たら、手順5に従って差分を直してから作り直す。直せない場合は、非公開メモの質問に加える。
 - `pandoc` がない場合は、その旨を報告して手順を飛ばす（Word は本人がマージ後に作れる）。LibreOffice がなく PDF を作れなかった場合も、その旨を報告する。
 - 見た目を変えたい時は `scripts/make-reference-docx.ts` を直し、`node scripts/make-reference-docx.ts` で `templates/reference.docx` を作り直す。
