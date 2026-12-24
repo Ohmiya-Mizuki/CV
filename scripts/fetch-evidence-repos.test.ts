@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { chmodSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -126,6 +126,24 @@ describe("fetch-evidence-repos.sh", () => {
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(rows(result.stdout), [["failed", hung]]);
     assert.ok(Date.now() - started < 10_000, "打ち切りが効いていない");
+  });
+
+  test("リモートが見つからない・権限がないと返すときは no-access にする", () => {
+    const base = tempDir();
+    const notFound = initRepo(join(base, "not-found"));
+    const helper = join(base, "not-found.sh");
+    writeFile(helper, "#!/bin/sh\necho 'remote: Repository not found.' >&2\nexit 128\n");
+    chmodSync(helper, 0o755);
+    git(notFound, "remote", "add", "origin", `ext::${helper}`);
+
+    const result = run([notFound], {
+      GIT_CONFIG_COUNT: "1",
+      GIT_CONFIG_KEY_0: "protocol.ext.allow",
+      GIT_CONFIG_VALUE_0: "always",
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(rows(result.stdout), [["no-access", notFound]]);
   });
 
   test("Git のリポジトリでないパスは failed にする", () => {
