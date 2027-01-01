@@ -2,7 +2,7 @@
 
 ## 最終更新日
 
-2026 年 12 月 1 日（火）
+2027 年 1 月 1 日（金）
 
 ---
 
@@ -33,16 +33,16 @@
 
 ### 業務アプリを AI エージェントで生成するプラットフォームの開発
 
-**期間** 2026 年 10 月 〜 現在（並行稼働）　**参画形態** 業務委託  
+**期間** 2026 年 10 月（並行稼働）　**参画形態** 業務委託  
 **役割** フルスタックエンジニア　**体制** エンジニア約 4 名  
 **主な技術** TypeScript / Next.js（App Router）/ Prisma / PostgreSQL / Mantine / Docker / Claude Code
 
-業務アプリをテンプレートから生成し、隔離したコンテナの中で開発用の AI エージェントを動かして、モック・検証環境・開発版の段階を経て仕上げていくプラットフォーム。主な担当は次のとおり。
+業務アプリをテンプレートから生成し、隔離したコンテナの中で開発用の AI エージェントを動かして、モック・検証環境・開発版の段階を経て仕上げていくプラットフォーム。
 
-- アプリのリポジトリ名を LLM に決めさせず、アプリの ID から機械的に組み立てる設計への変更（LLM の出力に左右されない、決まった規則で名前を付ける）
-- 版の番号を開発版だけに付けるデータ設計への変更と、既存データの振り直し
+- アプリのリポジトリ名を LLM に決めさせず、アプリの ID から機械的に組み立てる設計に変更し、LLM の出力に左右されない決まった規則で名前が付くようにした
+- 管理画面のグローバルメニューを左のパネルからヘッダーへ移し、画面構成を見直した
+- 版の番号を開発版だけに付けるデータ設計への変更と、開発版以外の既存の番号を消すデータ移行を担当
 - 上記の設計判断を ADR（設計判断の記録）として文書化
-- 管理画面のグローバルメニューを左のパネルからヘッダーへ移す、画面構成の見直し
 
 ---
 
@@ -108,11 +108,11 @@ Anthropic Claude API を中核に、複数の AI ペルソナが役割分担し�
 
 ### 航空会社マイレージ会員向けアクティビティ予約システムの改修・基盤刷新
 
-**期間** 2025 年 11 月 〜 現在（並行稼働）　**参画形態** 開発会社経由の業務委託（二次請け）  
+**期間** 2025 年 11 月 〜 2026 年 10 月（並行稼働）　**参画形態** 開発会社経由の業務委託（二次請け）  
 **役割** フルスタックエンジニア（バックエンド・インフラ中心）　**体制** 発注元 PM 1 名（非エンジニア）＋エンジニア 2〜3 名  
 **主な技術** PHP / Laravel 11 / PHPStan（level 9）/ MySQL / AWS（ECS・RDS・CodePipeline・CodeBuild）/ Terraform / Claude Code
 
-旅行会社（OTA）と航空会社のマイレージプログラムを連携し、会員がマイル償還で現地アクティビティを予約できるプラットフォーム。トラベラー向けフロント・社内向け管理画面・予約取り込みバッチで構成する。テックリードを置かないフラットなチームで、技術方針をエンジニア間で決め、設計・コードレビュー・マージを分担している。
+旅行会社（OTA）と航空会社のマイレージプログラムを連携し、会員がマイル償還で現地アクティビティを予約できるプラットフォーム。トラベラー向けフロント・社内向け管理画面・予約取り込みバッチで構成する。テックリードを置かないフラットなチームで、技術方針をエンジニア間で決め、設計・コードレビュー・マージを分担した。
 
 - PHP 7.4 の旧構成から PHP 8.2 / Laravel 11 への段階的な移行
 - PHPStan に層間の依存違反を検知する独自ルールを追加し、エラー文を AI エージェント向けに整備。抑制コメント（phpstan-ignore）を一度全廃し、baseline の件数の増加を検知する CI も導入
@@ -120,6 +120,8 @@ Anthropic Claude API を中核に、複数の AI ペルソナが役割分担し�
 - 静的解析（PHPStan）によるテストコードの解析を「60 秒でタイムアウト」から「11 秒で完了」に改善（巨大なテストファイルを 7 クラスに分割）。CI の lint・静的解析も約 34 秒短縮
 - Terraform の tfstate をリモートバックエンドへ移行し、本番の CD パイプラインを構築。環境ごとの設定の取り違えが起きない構成に改め、本番の接続先を保護
 - クーポン機能を設計書の作成から本番投入まで担当
+- 予約フローで利用規約への同意を記録する機能と、E2E テスト（Laravel Dusk）の CI への組み込みを担当
+- 検証環境への接続経路の制限と、不要になった認証情報の整理を担当
 
 ---
 
@@ -188,31 +190,38 @@ TV・ゲーム機などの特殊デバイス向けアプリのフロントエン
 
 | 分類           | 技術                                                     | 経験年数 | 直近の使用   |
 | ------------ | ---------------------------------------------- | ---------- | -------------- |
-| 言語           | TypeScript                                               | 5 年     | 2026 年 11 月 |
+| 言語           | TypeScript                                               | 5 年     | 2026 年 12 月 |
 | 言語           | PHP                                                      | 2 年     | 2026 年 10 月 |
 | 言語           | Go                                                       | 1 年未満 | 2022 年 11 月 |
-| フロントエンド | React / Next.js（Pages Router / App Router）             | 5 年     | 2026 年 11 月 |
+| フロントエンド | React / Next.js（Pages Router / App Router）             | 5 年     | 2026 年 12 月 |
 | フロントエンド | GraphQL（Apollo Client / graphql-codegen）               | 4 年     | 2025 年 10 月 |
-| フロントエンド | UI の実装（Tailwind CSS / shadcn/ui・Radix UI・Base UI / MUI / Mantine / Emotion・styled-components） | 5 年     | 2026 年 11 月 |
+| フロントエンド | UI の実装（Tailwind CSS / shadcn/ui・Radix UI・Base UI / MUI / Mantine / Emotion・styled-components） | 5 年     | 2026 年 12 月 |
 | フロントエンド | Svelte 5 / SvelteKit                                     | 1 年     | 2025 年 10 月 |
-| フロントエンド | Zod                                                      | 2 年     | 2026 年 11 月 |
-| テスト         | Storybook / VRT（storycap・reg-cli）                     | 4 年     | 2026 年 6 月 |
+| フロントエンド | Zod                                                      | 2 年     | 2026 年 12 月 |
+| テスト         | Storybook                                                | 4 年     | 2026 年 12 月 |
+| テスト         | VRT（storycap・reg-cli）                                    | 2 年     | 2026 年 6 月 |
 | テスト         | Jest / React Testing Library                             | 3 年     | 2024 年 11 月 |
-| テスト         | Vitest / Testing Library                                 | 2 年     | 2026 年 11 月 |
-| テスト         | Playwright                                               | 2 年     | 2026 年 9 月 |
+| テスト         | Vitest / Testing Library                                 | 2 年     | 2026 年 12 月 |
+| テスト         | Playwright                                               | 2 年     | 2026 年 12 月 |
+| テスト         | Puppeteer                                                | 1 年未満 | 2026 年 12 月 |
 | バックエンド   | Laravel（PHPUnit / PHPStan / Larastan）                  | 2 年     | 2026 年 10 月 |
+| バックエンド   | Ruby / Ruby on Rails                                     | 1 年未満 | 2026 年 12 月 |
 | バックエンド   | Prisma                                                   | 1 年未満 | 2026 年 10 月 |
+| バックエンド   | Drizzle ORM                                              | 1 年未満 | 2026 年 12 月 |
 | データベース   | MySQL（RDS を含む）                                      | 3 年     | 2026 年 9 月 |
-| データベース   | PostgreSQL                                               | 1 年     | 2026 年 11 月 |
+| データベース   | PostgreSQL                                               | 1 年     | 2026 年 12 月 |
 | クラウド・IaC  | AWS（ECS・RDS・CodePipeline・CodeBuild・Lambda ほか）    | 2 年     | 2026 年 10 月 |
-| クラウド・IaC  | Google Cloud（Cloud Run・Document AI・Vertex AI ほか）   | 1 年     | 2026 年 11 月 |
-| クラウド・IaC  | Terraform                                                | 2 年     | 2026 年 11 月 |
-| クラウド・IaC  | Docker / Docker Compose                                  | 5 年     | 2026 年 11 月 |
-| 品質・CI       | GitHub Actions                                           | 4 年     | 2026 年 11 月 |
-| 品質・CI       | ESLint / Prettier                                        | 5 年     | 2026 年 11 月 |
-| 品質・CI       | lefthook / husky / commitlint                            | 3 年     | 2026 年 9 月 |
-| 品質・CI       | dependency-cruiser / knip                                | 2 年     | 2026 年 8 月 |
-| AI 駆動開発    | Claude Code / MCP（CLAUDE.md・rules・skills・hooks）     | 1 年     | 2026 年 11 月 |
+| クラウド・IaC  | Google Cloud（Cloud Run・Document AI・Vertex AI ほか）   | 1 年     | 2026 年 12 月 |
+| クラウド・IaC  | Cloudflare Workers・D1・KV                                 | 1 年未満 | 2026 年 12 月 |
+| クラウド・IaC  | Terraform                                                | 2 年     | 2026 年 12 月 |
+| クラウド・IaC  | Docker / Docker Compose                                  | 5 年     | 2026 年 12 月 |
+| 品質・CI       | GitHub Actions                                           | 4 年     | 2026 年 12 月 |
+| 品質・CI       | ESLint / Prettier                                        | 5 年     | 2026 年 12 月 |
+| 品質・CI       | lefthook / commitlint                                    | 3 年     | 2026 年 12 月 |
+| 品質・CI       | husky                                                    | 3 年     | 2026 年 9 月 |
+| 品質・CI       | dependency-cruiser                                       | 2 年     | 2026 年 12 月 |
+| 品質・CI       | knip                                                     | 2 年     | 2026 年 8 月 |
+| AI 駆動開発    | Claude Code / MCP（CLAUDE.md・rules・skills・hooks）     | 1 年     | 2026 年 12 月 |
 
 ---
 
